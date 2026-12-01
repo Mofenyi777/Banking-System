@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="bank.controller.AccountController"
+            styleClass="root-pane" prefWidth="980" prefHeight="640">
+   <padding><Insets top="20" right="24" bottom="20" left="24"/></padding>
+
+   <top>
+      <HBox alignment="CENTER_LEFT" spacing="12">
+         <padding><Insets bottom="14"/></padding>
+         <Label fx:id="welcomeLabel" styleClass="title"/>
+         <Region HBox.hgrow="ALWAYS"/>
+         <Button text="Pay monthly interest" styleClass="secondary" onAction="#onPayInterest"/>
+         <Button text="Sign out" styleClass="danger" onAction="#onLogout"/>
+      </HBox>
+   </top>
+
+   <center>
+      <VBox spacing="12">
+         <VBox styleClass="panel" spacing="10" VBox.vgrow="ALWAYS">
+            <Label styleClass="section-title" text="My accounts"/>
+            <TableView fx:id="accountTable" VBox.vgrow="ALWAYS">
+               <columns>
+                  <TableColumn fx:id="numberCol" text="Account number" prefWidth="150"/>
+                  <TableColumn fx:id="typeCol" text="Type" prefWidth="110"/>
+                  <TableColumn fx:id="branchCol" text="Branch" prefWidth="140"/>
+                  <TableColumn fx:id="balanceCol" text="Balance" prefWidth="140"/>
+               </columns>
+            </TableView>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+               <TextField fx:id="amountField" promptText="Amount (BWP)" prefWidth="160"/>
+               <Button text="Deposit" onAction="#onDeposit"/>
+               <Button text="Withdraw" styleClass="secondary" onAction="#onWithdraw"/>
+            </HBox>
+            <Label fx:id="statusLabel" styleClass="status"/>
+         </VBox>
+         <VBox styleClass="panel" spacing="8" prefHeight="170">
+            <Label styleClass="section-title" text="Transaction history"/>
+            <ListView fx:id="historyList" VBox.vgrow="ALWAYS"/>
+         </VBox>
+      </VBox>
+   </center>
+
+   <right>
+      <VBox styleClass="panel" spacing="10" prefWidth="270">
+         <BorderPane.margin><Insets left="16"/></BorderPane.margin>
+         <Label styleClass="section-title" text="Open a new account"/>
+         <ComboBox fx:id="typeBox" maxWidth="Infinity" promptText="Account type"/>
+         <TextField fx:id="branchField" promptText="Branch"/>
+         <TextField fx:id="openingField" promptText="Opening deposit (BWP)"/>
+         <Label styleClass="subtitle" text="Cheque accounts only"/>
+         <TextField fx:id="employerField" promptText="Employer name"/>
+         <TextField fx:id="employerAddressField" promptText="Employer address"/>
+         <Label styleClass="subtitle" wrapText="true" text="Investment accounts need at least BWP 500.00 to open."/>
+         <Button maxWidth="Infinity" text="Open account" onAction="#onOpenAccount"/>
+      </VBox>
+   </right>
+</BorderPane>
