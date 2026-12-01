@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="bank.controller.CustomerController"
+      styleClass="root-pane" alignment="CENTER" spacing="12" prefWidth="440" prefHeight="520">
+   <padding><Insets top="28" right="40" bottom="28" left="40"/></padding>
+   <Label styleClass="title" text="Register"/>
+   <Label styleClass="subtitle" text="Create your customer profile."/>
+   <TextField fx:id="firstNameField" promptText="First name"/>
+   <TextField fx:id="surnameField" promptText="Surname"/>
+   <TextField fx:id="addressField" promptText="Address"/>
+   <PasswordField fx:id="passwordField" promptText="Password (at least 4 characters)"/>
+   <PasswordField fx:id="confirmField" promptText="Confirm password"/>
+   <Label fx:id="errorLabel" styleClass="error"/>
+   <Button maxWidth="Infinity" text="Create profile" onAction="#onRegister"/>
+   <Button maxWidth="Infinity" text="Back to sign in" styleClass="secondary" onAction="#onBack"/>
+</VBox>
